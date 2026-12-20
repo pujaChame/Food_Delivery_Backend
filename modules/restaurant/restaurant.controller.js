@@ -90,7 +90,7 @@ export const updateRestaurantById = async (req, res) => {
     }
     return res.status(200).json({
       success: true,
-      message: "Restaurant data updated successfully",
+      message: "Restaurant data updated successfully.",
       data: restaurant,
     });
   } catch (error) {
