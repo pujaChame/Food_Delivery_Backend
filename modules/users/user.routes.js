@@ -7,11 +7,12 @@ import {
   updateById,
   deleteById,
 } from "./user.controller.js";
+import { authorizedRole } from "../../middleware/authorizedMiddleware.js";
 
 
 const router = Router();
 
-router.post("/",registerUser);
+router.post("/",authMiddleware,authorizedRole("owner","admin"),registerUser);
 router.get("/", getAllUser);
 router.get("/:id", getUserById);
 router.patch("/:id", updateById);
